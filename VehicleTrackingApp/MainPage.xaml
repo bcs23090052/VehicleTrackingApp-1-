@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VehicleTrackingApp.MainPage"
+             Title="Vehicle Tracking"
+             BackgroundColor="#F1F5F9">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="24" Padding="20">
+
+            <!-- ================= HEADER ================= -->
+            <Frame CornerRadius="18"
+                   Padding="20"
+                   BackgroundColor="#0F172A"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Vehicle Tracking Dashboard"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+
+                    <Label Text="Real-time vehicle and device status"
+                           FontSize="13"
+                           TextColor="#CBD5E1"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ================= VEHICLE CARD ================= -->
+            <Frame CornerRadius="16"
+                   Padding="18"
+                   BackgroundColor="White"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="🚗 Vehicle Information"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"/>
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="12"
+                          RowSpacing="10">
+
+                        <Label Text="Vehicle ID:"
+                               FontAttributes="Bold"
+                               TextColor="#334155"/>
+                        <Label x:Name="VehicleIdLabel"
+                               Grid.Column="1"
+                               TextColor="#0F172A"/>
+
+                        <Label Text="Status:"
+                               Grid.Row="1"
+                               FontAttributes="Bold"
+                               TextColor="#334155"/>
+                        <Label x:Name="VehicleStatusLabel"
+                               Grid.Row="1"
+                               Grid.Column="1"
+                               FontAttributes="Bold"
+                               TextColor="#16A34A"/>
+                    </Grid>
+
+                    <Label x:Name="LastUpdatedLabel"
+                           FontSize="12"
+                           TextColor="#64748B"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ================= LOCATION CARD ================= -->
+            <Frame CornerRadius="16"
+                   Padding="18"
+                   BackgroundColor="White"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="📍 Current Location"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"/>
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="12"
+                          RowSpacing="10">
+
+                        <Label Text="Latitude:"
+                               FontAttributes="Bold"
+                               TextColor="#334155"/>
+                        <Label x:Name="LatitudeLabel"
+                               Grid.Column="1"
+                               TextColor="#0F172A"/>
+
+                        <Label Text="Longitude:"
+                               Grid.Row="1"
+                               FontAttributes="Bold"
+                               TextColor="#334155"/>
+                        <Label x:Name="LongitudeLabel"
+                               Grid.Row="1"
+                               Grid.Column="1"
+                               TextColor="#0F172A"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ================= NETWORK CARD ================= -->
+            <Frame CornerRadius="16"
+                   Padding="18"
+                   BackgroundColor="White"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="🌐 Network Connectivity"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="Black"/>
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+
+                        <Label Text="Status:"
+                               FontAttributes="Bold"
+                               TextColor="Black"/>
+                        <Label x:Name="NetworkLabel"
+                               Grid.Column="1"
+                               FontAttributes="Bold"
+                               TextColor="Black"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ================= SAVE / VIEW TRIP ================= -->
+            <Frame CornerRadius="16"
+                   Padding="18"
+                   BackgroundColor="White"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="💾 Save Trip Data"
+                           FontSize="18"
+                           FontAttributes="Bold"/>
+
+                    <Entry x:Name="TripIdEntry"
+                           Placeholder="Enter Trip ID (min 3 characters)"/>
+
+                    <!-- Validation message -->
+                    <Label x:Name="TripIdErrorLabel"
+                           TextColor="Red"
+                           FontSize="12"
+                           IsVisible="False"/>
+
+                    <Button Text="Save Trip"
+                            Clicked="OnSaveTripClicked"/>
+
+                    <!-- Saved Trip Display -->
+                    <Frame CornerRadius="12"
+                           Padding="12"
+                           BackgroundColor="#F8FAFC"
+                           HasShadow="False">
+
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="📦 Saved Trip Record"
+                                   FontAttributes="Bold"/>
+
+                            <Label x:Name="SavedTripLabel"
+                                   FontSize="13"
+                                   TextColor="#334155"
+                                   Text="No trip saved yet."/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Button Text="Delete Trip"
+                            BackgroundColor="#EF4444"
+                            TextColor="White"
+                            Clicked="OnDeleteTripClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
